@@ -4,7 +4,12 @@
 #include "ops/common/memory.cuh"
 
 #include <cuda_bf16.h>
-#include <cuda_fp4.h>
+#include <cuda_runtime_api.h>
+#if CUDART_VERSION >= 12080
+#    include <cuda_fp4.h>
+#else
+#    include "compat/cuda_fp4_shim.cuh" // CUDA < 12.8 (ppc64le port)
+#endif
 #include <cuda_fp16.h>
 #include <cuda_fp8.h>
 
