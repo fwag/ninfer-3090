@@ -153,7 +153,13 @@ if(CMAKE_GENERATOR MATCHES "Ninja")
   set(CMAKE_JOB_POOL_LINK ninfer_link)
 endif()
 
-if(NOT NINFER_HOST_ONLY AND CMAKE_CUDA_COMPILER_VERSION VERSION_LESS 12.8)
+option(NINFER_ALLOW_CUDA_12_4 "Allow CUDA 12.4-12.7 (ppc64le port: CUDA 12.4 is the last ppc64le toolkit)" OFF)
+if(NINFER_ALLOW_CUDA_12_4)
+  set(ninfer_min_cuda 12.4)
+else()
+  set(ninfer_min_cuda 12.8)
+endif()
+if(NOT NINFER_HOST_ONLY AND CMAKE_CUDA_COMPILER_VERSION VERSION_LESS ${ninfer_min_cuda})
   message(FATAL_ERROR
     "NInfer requires CUDA 12.8 or newer; found CUDA compiler "
     "${CMAKE_CUDA_COMPILER_VERSION}")
